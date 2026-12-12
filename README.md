@@ -13,13 +13,14 @@
 
 The app and command line use the same node. From this folder, `source ./env.sh` enables the local executables for this shell. Try `ptvr doctor`, `ptvr status` or `ptvr --help`. The app also bundles the CLI in `dist/PeerTubeVR.app/Contents/MacOS/`.
 
-## Four independent local Git repositories
+## Five independent project repositories
 
 | Folder | Responsibility |
 | --- | --- |
 | [ptvr-node](ptvr-node/README.md) | Shared Rust engine, CLI and Linux-friendly relay, FFmpeg capture, peer protocol, signed receipts, SQLite ledger and browser player |
 | [ptvr-desktop](ptvr-desktop/README.md) | Native Rust desktop controls shared across macOS, Windows and Linux |
 | [ptvr-quest](ptvr-quest/README.md) | Standalone Quest 3 and 3S viewer with the Rust node, Kotlin, Media3 and Meta Spatial SDK |
+| [ptvr-ledger](ptvr-ledger/README.md) | Four-validator CometBFT experiment, reservations, cross-publisher accounting, signed manifest import and offline proof verification |
 | [ptvr-distribution](ptvr-distribution/README.md) | Local packaging, Mac bundle, checksums, static download page, build instructions and verification |
 
 The parent Git repository tracks the guides and shell setup and ignores sibling repositories, build outputs and caches. This directory groups the repos, the design documents, `env.sh`, a local toolchain and caches in `.local-tools/`, and generated files in `dist/`. The app, site and repos have no deployment or Git remote configured here.
@@ -38,7 +39,20 @@ Each publisher maintains one durable ledger for all its broadcasts. Each paid fr
 
 To watch later on a different device, connect the earning desktop to the original publisher and the destination device. In **Network → Send earnings to another device**, select the publisher and match the full wallet ID displayed in the headset. Raise the cumulative total and confirm. The destination can spend those bytes with that publisher even after the relay goes offline. No secret key needs to move.
 
-**The production 1:1 requirement is still open.** Test grants can be obtained with a new identity. A publisher controls its own database and can change it. Different publishers cannot redeem each other's balances. There is no blockchain, validator consensus, wallet recovery or verified device pairing. The byte transfer is an explicit allocation to another ID. It cannot prove the two devices have the same owner.
+**The production 1:1 requirement is still open.** Test grants can be obtained with a new identity. A publisher controls its own database and can change it. The live player cannot spend a balance with a different publisher. The blockchain runs in a separate experiment. Wallet recovery and verified device pairing remain open. The byte transfer is an explicit allocation to another ID. It cannot prove the two devices have the same owner.
+
+## Run the blockchain experiment
+
+From this folder on the build Mac, run the following commands.
+
+~~~sh
+source ./env.sh
+ptvr-ledger demo
+~~~
+
+This starts four temporary loopback validators. It moves 480,000 test bytes to a relay for a first feed, then spends 200,000 of those bytes on a second publisher. It checks that two validators cannot finalize new spending and that a third returning validator can restore progress. All validators run in one process with separate state and keys. Nothing is deployed.
+
+For an integration test, run `python3 -B ptvr-ledger/tests/stream.py`. The test measures local FFmpeg deliveries and replays their signed metadata through a separate temporary chain. The chain uses synthetic wallet authorizations and has no authority over the player's keys. See [ledger guide and offline proof](ptvr-ledger/README.md).
 
 ## Current limits and next decisions
 
@@ -46,6 +60,6 @@ To watch later on a different device, connect the earning desktop to the origina
 - 360° mono, 180° mono and 180° left/right stereo. Desktop Panorama renders one eye of stereo video. The Quest build selects stereo surfaces but still needs a physical headset test. No camera calibration, automatic stitching or adaptive bitrate.
 - The UI uses egui and a loopback browser player. VLC and FFplay are optional external players. This differs from the earlier Slint and embedded-player proposal.
 - Use test footage on trusted networks. Keys are local files, FFmpeg is external, and decoders have no added OS sandbox. Security audits, long-running load tests, native Windows and Linux GUI checks, headset testing and production signing remain.
-- The next architectural milestone is a separately testable issuer-independent ledger and enrollment model. Acceptance requires spending with a different broadcaster after the relay has shut down, refusing simultaneous duplicate spends and defining how the first network credits enter circulation.
+- The next milestone is to bind real device authorizations and proof-checked key release to the ledger. Independent validators, trusted checkpoints, durable reconciliation and witnessed initial issuance remain prerequisites for a public test.
 
 The [MVP](MVP.md), [architecture](ARCHITECTURE.md) and [CLI contract](CLI.md) describe the intended product. The repo guides describe the code you can run now.

@@ -1,6 +1,6 @@
 # PeerTubeVR MVP plan
 
-> See the [developer preview](README.md) for what is built. Cross-publisher credits and verified headset pairing remain goals.
+> See the [developer preview](README.md) for what is built. The [ledger experiment](ptvr-ledger/README.md) tests cross-publisher credits. Live key release using those credits and verified headset pairing remain goals.
 
 **Public live VR · 12 December 2026** · [Architecture and decisions](ARCHITECTURE.md) · [Command-line interface](CLI.md)
 
