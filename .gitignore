@@ -1,0 +1,12 @@
+# Each ptvr-* directory is an independent local Git repository.
+/ptvr-*/
+/dist/
+/.local-tools/
+.DS_Store
+__pycache__/
+identity.key
+api.json
+node.sqlite*
+*.key
+*.keystore
+*.jks
