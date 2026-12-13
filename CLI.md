@@ -2,7 +2,7 @@
 
 **Proposed interface** · [Architecture](ARCHITECTURE.md) · [MVP](MVP.md)
 
-The commands below describe the target interface. See the [current CLI guide](ptvr-node/README.md) for runnable commands and the [workspace guide](README.md) for local builds.
+The commands below describe the target interface. See the [current CLI guide](https://github.com/LoFenk/ptvr-node) for runnable commands and the [workspace guide](README.md) for local builds.
 
 ## Leave a machine relaying
 

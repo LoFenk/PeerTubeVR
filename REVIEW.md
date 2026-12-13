@@ -22,4 +22,4 @@
 3. **Keys and deployment** — Use OS key storage and scoped device keys before valuable balances exist. Review Windows ACLs, Android lifecycle and backup behavior, dependency advisories, codec licensing, release signatures and recovery. The generated downloads are developer builds.
 4. **Hardware** — The Mac test pattern, browser tests and Linux console checks leave camera, headset, native Windows and Linux GUI validation open. Confirm the camera indicator, stop controls and OS permissions first.
 
-See [test results](ptvr-distribution/VERIFICATION.md) and [rebuild instructions](ptvr-distribution/README.md). This review covers first-party code, configuration and packaging. It is not an independent security audit of the native libraries or protocol.
+See [test results](https://github.com/LoFenk/ptvr-distribution/blob/HEAD/VERIFICATION.md) and [rebuild instructions](https://github.com/LoFenk/ptvr-distribution). This review covers first-party code, configuration and packaging. It is not an independent security audit of the native libraries or protocol.
