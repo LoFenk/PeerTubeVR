@@ -1,6 +1,6 @@
 # PeerTubeVR architecture
 
-> This is the target design. The [developer preview](README.md) uses a publisher-local test ledger, egui and a browser player. The separate [ledger lab](https://github.com/LoFenk/ptvr-ledger) exercises four local CometBFT validators. See [the verification report](https://github.com/LoFenk/ptvr-distribution/blob/HEAD/VERIFICATION.md) for tested behavior.
+> This is the target design. The [developer preview](README.md) uses a publisher-local test ledger, egui and an embedded FFmpeg player. The separate [ledger lab](https://github.com/LoFenk/ptvr-ledger) exercises four local CometBFT validators. See [the verification report](https://github.com/LoFenk/ptvr-distribution/blob/HEAD/VERIFICATION.md) for tested behavior.
 
 **Proposed MVP · 12 December 2026** · [Product and rollout](MVP.md) · [CLI contract](CLI.md)
 
