@@ -1,6 +1,6 @@
-# PeerTubeVR
+# Pepper Tube VR
 
-PeerTubeVR is an experimental peer-to-peer live video system for laptop webcams, 180° and 360° cameras, desktops and Meta Quest. On a trusted LAN, participating machines discover public streams, deliver video and track bandwidth without a central streaming server.
+Pepper Tube VR is an experimental peer-to-peer live video system for laptop webcams, 180° and 360° cameras, desktops and Meta Quest. On a trusted LAN, participating machines discover public streams, deliver video and track bandwidth without a central streaming server.
 
 **0.1.0 · Developer preview · 13 December 2026**
 
@@ -13,7 +13,9 @@ PeerTubeVR is an experimental peer-to-peer live video system for laptop webcams,
 3. On another laptop, click the title or preview in **Watch**. Search by title, description, nickname or tag. Click **Unmute** for audio. Drag panoramas to look around and scroll to zoom.
 4. Click **Stop watching** to return to the grid. The bottom bar shows media rates and the **Relay** switch. **Details** shows transfer totals and bandwidth controls. **Network → More options → Disconnect** stops watching, broadcasting and relaying on this computer.
 
-The desktop and command line share the same node. Try `ptvr doctor`, `ptvr status` or `ptvr --help`. Packaged macOS builds include the CLI in `PeerTubeVR.app/Contents/MacOS/`.
+The desktop and command line share the same node. Try `ptvr doctor`, `ptvr status` or `ptvr --help`. Packaged macOS builds include the CLI in `Pepper Tube VR.app/Contents/MacOS/`.
+
+**Upgrading an existing installation** keeps your wallet, credit balance and saved devices in their current profile. The `ptvr` command and `PTVR_HOME` setting are unchanged. Update scripts that launch the standalone relay to use `peppertubevr-node`.
 
 ## Five independent project repositories
 
@@ -25,7 +27,7 @@ The desktop and command line share the same node. Try `ptvr doctor`, `ptvr statu
 | [ptvr-ledger](https://github.com/LoFenk/ptvr-ledger) | Four-validator CometBFT experiment, reservations, cross-publisher accounting, signed manifest import and offline proof verification |
 | [ptvr-distribution](https://github.com/LoFenk/ptvr-distribution) | Local packaging, Mac bundle, checksums, static download page, build instructions and verification |
 
-This repository contains the design documents and workspace guide. Place each component in its own folder under `PeerTubeVR/` using the names above. The packaging scripts generate `dist/index.html` and platform archives locally. The original build machine uses `source ./env.sh` to select a cached toolchain in `.local-tools/`. Git excludes the toolchain, build outputs and component directories.
+This repository contains the design documents and workspace guide. Place each component in its own folder under `PepperTubeVR/` using the names above. The packaging scripts generate `dist/index.html` and platform archives locally. The original build machine uses `source ./env.sh` to select a cached toolchain in `.local-tools/`. Git excludes the toolchain, build outputs and component directories.
 
 ## Test the built-in cameras on several laptops
 

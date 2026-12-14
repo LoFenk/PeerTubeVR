@@ -1,4 +1,4 @@
-# PeerTubeVR command-line contract
+# Pepper Tube VR command-line contract
 
 **Proposed interface** · [Architecture](ARCHITECTURE.md) · [MVP](MVP.md)
 
@@ -10,7 +10,7 @@ Create a wallet once using the local secure prompt, or pair the machine to an ex
 
 ~~~sh
 ptvr wallet create
-peertubevr-node --upload-limit 50Mbps --monthly-limit 500GB
+peppertubevr-node --upload-limit 50Mbps --monthly-limit 500GB
 ~~~
 
 The second line is a packaged alias for the following command.

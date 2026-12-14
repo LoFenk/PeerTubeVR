@@ -1,4 +1,4 @@
-# PeerTubeVR MVP plan
+# Pepper Tube VR MVP plan
 
 > See the [developer preview](README.md) for what is built. The [ledger experiment](https://github.com/LoFenk/ptvr-ledger) tests cross-publisher credits. Live key release using those credits and verified headset pairing remain goals.
 
@@ -20,7 +20,7 @@ All broadcasts are public for their full live session. Anyone can publish, find 
 
 **MVP video** includes stitched 360° mono, 180° mono and side-by-side stereo 180°. Start with one quality per broadcast. The headset shows the correct view for each eye. Desktop viewers can pan without seeing two pictures. Prioritize clean motion and orientation over shaving the last seconds off a proposed 12–20 second live delay.
 
-**A useful first command** on a provisioned machine is `peertubevr-node --upload-limit 50Mbps --monthly-limit 500GB`. The CLI and desktop client use the same node. Closing the window leaves a relay running only when the user has enabled it.
+**A useful first command** on a provisioned machine is `peppertubevr-node --upload-limit 50Mbps --monthly-limit 500GB`. The CLI and desktop client use the same node. Closing the window leaves a relay running only when the user has enabled it.
 
 **Quest installation needs a choice.** For a strictly static distribution site, supply a signed APK and [developer-mode installation guide](https://developers.meta.com/vr/documentation/android-apps/enable-developer-mode/). For nontechnical testers, a [private Meta release link](https://developers.meta.com/vr/essentials/metavr-share-builds/) simplifies installation but adds a Meta-hosted distribution step. Neither method requires routing live video or credits through Meta.
 

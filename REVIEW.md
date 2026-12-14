@@ -1,4 +1,4 @@
-# PeerTubeVR foundation review
+# Pepper Tube VR foundation review
 
 ## Desktop, routing and credit review · 13 December 2026
 

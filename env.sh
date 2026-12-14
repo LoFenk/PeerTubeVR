@@ -1,4 +1,4 @@
-# Source from the PeerTubeVR folder when using its local toolchain.
+# Source from the PepperTubeVR folder when using its local toolchain.
 export PTVR_ROOT="$PWD"
 export CARGO_HOME="$PTVR_ROOT/.local-tools/cargo"
 export RUSTUP_HOME="$PTVR_ROOT/.local-tools/rustup"
